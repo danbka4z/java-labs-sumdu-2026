@@ -1,55 +1,85 @@
 package net.azuleaf;
 
+import java.util.ArrayList;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
+/**
+ * Запускає консольне меню для роботи з одягом.
+ */
 public class Driver {
 
+    /**
+     * Зчитує команди й виконує їх, доки користувач не вибере вихід.
+     *
+     * @param args аргументи командного рядка
+     */
     public static void main(String[] args) {
+        ArrayList<Clothes> items = new ArrayList<>();
+
         try (Scanner scanner = new Scanner(System.in)) {
-            System.out.print("Number of items: ");
-            if (!scanner.hasNextInt()) {
-                System.out.println("Enter a whole number.");
-                return;
-            }
+            while (true) {
+                System.out.println("1. Add clothes");
+                System.out.println("2. Show all clothes");
+                System.out.println("3. Exit");
+                System.out.print("Choose an option: ");
 
-            int count = scanner.nextInt();
-            if (count < 1) {
-                System.out.println("Enter a number greater than zero.");
-                return;
-            }
-            scanner.nextLine();
-
-            Clothes[] items = new Clothes[count];
-            for (int i = 0; i < items.length; i++) {
-                System.out.println("Item " + (i + 1));
-                System.out.print("Name: ");
-                String name = scanner.nextLine();
-
-                System.out.print("Price in UAH: ");
-                if (!scanner.hasNextInt()) {
-                    System.out.println("Enter a whole number for the price.");
+                if (!scanner.hasNextLine()) {
                     return;
                 }
-                int price = scanner.nextInt();
-                if (price < 0) {
-                    System.out.println("Price cannot be negative.");
+                String option = scanner.nextLine().strip();
+
+                if (option.equals("1")) {
+                    try {
+                        Clothes item = readClothes(scanner);
+                        items.add(item);
+                        System.out.println("Clothes added.");
+                    } catch (NumberFormatException e) {
+                        System.out.println("Enter a whole number for the price.");
+                    } catch (IllegalArgumentException e) {
+                        System.out.println(e.getMessage());
+                    }
+                } else if (option.equals("2")) {
+                    if (items.isEmpty()) {
+                        System.out.println("No clothes added yet.");
+                    } else {
+                        for (Clothes item : items) {
+                            System.out.println(item.toString());
+                        }
+                    }
+                } else if (option.equals("3")) {
                     return;
+                } else {
+                    System.out.println("Choose 1, 2 or 3.");
                 }
-                scanner.nextLine();
 
-                System.out.print("Size: ");
-                String size = scanner.nextLine();
-
-                System.out.print("Color: ");
-                String color = scanner.nextLine();
-
-                items[i] = new Clothes(name, price, size, color);
+                System.out.println();
             }
-
-            System.out.println("Clothes:");
-            for (Clothes item : items) {
-                System.out.println(item.toString());
-            }
+        } catch (NoSuchElementException e) {
+            System.out.println("Input closed.");
         }
+    }
+
+    /**
+     * Зчитує поля з консолі й створює предмет одягу.
+     *
+     * @param scanner джерело введення
+     * @return створений предмет одягу
+     * @throws IllegalArgumentException якщо введені дані некоректні
+     */
+    private static Clothes readClothes(Scanner scanner) {
+        System.out.print("Name: ");
+        String name = scanner.nextLine().strip();
+
+        System.out.print("Price in UAH: ");
+        int price = Integer.parseInt(scanner.nextLine().strip());
+
+        System.out.print("Size: ");
+        String size = scanner.nextLine().strip();
+
+        System.out.print("Color: ");
+        String color = scanner.nextLine().strip();
+
+        return new Clothes(name, price, size, color);
     }
 }
