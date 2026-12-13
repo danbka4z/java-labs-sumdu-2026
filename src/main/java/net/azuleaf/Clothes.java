@@ -29,6 +29,22 @@ public class Clothes {
     }
 
     /**
+     * Створює копію предмета одягу.
+     *
+     * @param other предмет одягу, який потрібно скопіювати
+     * @throws IllegalArgumentException якщо передано null
+     */
+    public Clothes(Clothes other) {
+        if (other == null) {
+            throw new IllegalArgumentException("Clothes to copy cannot be null.");
+        }
+        setName(other.name);
+        setPrice(other.price);
+        setSize(other.size);
+        setColor(other.color);
+    }
+
+    /**
      * Повертає назву предмета.
      *
      * @return назва предмета
