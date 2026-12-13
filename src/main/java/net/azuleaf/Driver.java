@@ -1,6 +1,7 @@
 package net.azuleaf;
 
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
@@ -75,8 +76,13 @@ public class Driver {
         System.out.print("Price in UAH: ");
         int price = Integer.parseInt(scanner.nextLine().strip());
 
-        System.out.print("Size: ");
-        String size = scanner.nextLine().strip();
+        System.out.print("Size (XS, S, M, L, XL): ");
+        Size size;
+        try {
+            size = Size.valueOf(scanner.nextLine().strip().toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Choose a size from XS, S, M, L or XL.");
+        }
 
         System.out.print("Color: ");
         String color = scanner.nextLine().strip();

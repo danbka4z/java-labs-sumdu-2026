@@ -11,7 +11,7 @@ public class Clothes {
 
     private String name;
     private int price;
-    private String size;
+    private Size size;
     private String color;
 
     /**
@@ -21,9 +21,9 @@ public class Clothes {
      * @param price ціна в цілих гривнях
      * @param size розмір предмета
      * @param color колір предмета
-     * @throws IllegalArgumentException якщо назва, розмір чи колір відсутні або порожні чи ціна відʼємна
+     * @throws IllegalArgumentException якщо назва чи колір порожні або відсутні, розмір відсутній чи ціна відʼємна
      */
-    public Clothes(String name, int price, String size, String color) {
+    public Clothes(String name, int price, Size size, String color) {
         setName(name);
         setPrice(price);
         setSize(size);
@@ -106,7 +106,7 @@ public class Clothes {
      *
      * @return розмір предмета
      */
-    public String getSize() {
+    public Size getSize() {
         return size;
     }
 
@@ -114,11 +114,11 @@ public class Clothes {
      * Змінює розмір предмета.
      *
      * @param size новий розмір
-     * @throws IllegalArgumentException якщо розмір відсутній або порожній
+     * @throws IllegalArgumentException якщо розмір відсутній
      */
-    public void setSize(String size) {
-        if (size == null || size.isBlank()) {
-            throw new IllegalArgumentException("Size cannot be blank.");
+    public void setSize(Size size) {
+        if (size == null) {
+            throw new IllegalArgumentException("Size cannot be null.");
         }
         this.size = size;
     }
@@ -173,7 +173,7 @@ public class Clothes {
         Clothes other = (Clothes) obj;
         return price == other.price
                 && Objects.equals(name, other.name)
-                && Objects.equals(size, other.size)
+                && size == other.size
                 && Objects.equals(color, other.color);
     }
 

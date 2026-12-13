@@ -14,7 +14,7 @@ class ClothesTest {
      */
     @Test
     void rejectsNegativePriceInSetter() {
-        Clothes item = new Clothes("T-shirt", 450, "M", "White");
+        Clothes item = new Clothes("T-shirt", 450, Size.M, "White");
 
         assertThrows(IllegalArgumentException.class, () -> item.setPrice(-1));
     }
@@ -24,6 +24,6 @@ class ClothesTest {
      */
     @Test
     void rejectsBlankNameInConstructor() {
-        assertThrows(IllegalArgumentException.class, () -> new Clothes("", 450, "M", "White"));
+        assertThrows(IllegalArgumentException.class, () -> new Clothes("", 450, Size.M, "White"));
     }
 }
