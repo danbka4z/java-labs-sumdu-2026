@@ -23,10 +23,8 @@ public class Driver {
         try (Scanner scanner = new Scanner(System.in)) {
             while (true) {
                 System.out.println("1. Add clothes");
-                System.out.println("2. Add pants");
-                System.out.println("3. Add shirts");
-                System.out.println("4. Show all clothes");
-                System.out.println("5. Exit");
+                System.out.println("2. Show all clothes");
+                System.out.println("3. Exit");
                 System.out.print("Choose an option: ");
 
                 if (!scanner.hasNextLine()) {
@@ -34,17 +32,9 @@ public class Driver {
                 }
                 String option = scanner.nextLine().strip();
 
-                if (option.equals("1") || option.equals("2") || option.equals("3")) {
-                    try {
-                        Clothes item = readClothes(scanner, option);
-                        items.add(item);
-                        System.out.println("Clothes added.");
-                    } catch (NumberFormatException e) {
-                        System.out.println("Enter a whole number for the price.");
-                    } catch (IllegalArgumentException e) {
-                        System.out.println(e.getMessage());
-                    }
-                } else if (option.equals("4")) {
+                if (option.equals("1")) {
+                    addClothes(scanner, items);
+                } else if (option.equals("2")) {
                     if (items.isEmpty()) {
                         System.out.println("No clothes added yet.");
                     } else {
@@ -52,10 +42,10 @@ public class Driver {
                             System.out.println(item.toString());
                         }
                     }
-                } else if (option.equals("5")) {
+                } else if (option.equals("3")) {
                     return;
                 } else {
-                    System.out.println("Choose an option from 1 to 5.");
+                    System.out.println("Choose an option from 1 to 3.");
                 }
 
                 System.out.println();
@@ -65,15 +55,42 @@ public class Driver {
         }
     }
 
+    private static void addClothes(Scanner scanner, ArrayList<Clothes> items) {
+        System.out.println("1. Clothes");
+        System.out.println("2. Pants");
+        System.out.println("3. Shirts");
+        System.out.println("0. Back");
+        System.out.print("Choose a clothing type: ");
+
+        String type = scanner.nextLine().strip();
+        if (type.equals("0")) {
+            return;
+        }
+        if (!type.equals("1") && !type.equals("2") && !type.equals("3")) {
+            System.out.println("Choose a clothing type from 0 to 3.");
+            return;
+        }
+
+        try {
+            Clothes item = readClothes(scanner, type);
+            items.add(item);
+            System.out.println("Clothes added.");
+        } catch (NumberFormatException e) {
+            System.out.println("Enter a whole number for the price.");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
     /**
      * Зчитує поля з консолі й створює предмет одягу.
      *
      * @param scanner джерело введення
-     * @param option пункт меню для створення одягу
+     * @param type пункт підменю для створення одягу
      * @return створений предмет одягу
      * @throws IllegalArgumentException якщо введені дані некоректні
      */
-    private static Clothes readClothes(Scanner scanner, String option) {
+    private static Clothes readClothes(Scanner scanner, String type) {
         System.out.print("Name: ");
         String name = scanner.nextLine().strip();
 
@@ -91,10 +108,10 @@ public class Driver {
         System.out.print("Color: ");
         String color = scanner.nextLine().strip();
 
-        if (option.equals("2")) {
+        if (type.equals("2")) {
             return new Pants(name, price, size, color);
         }
-        if (option.equals("3")) {
+        if (type.equals("3")) {
             return new Shirts(name, price, size, color);
         }
         return new Clothes(name, price, size, color);
