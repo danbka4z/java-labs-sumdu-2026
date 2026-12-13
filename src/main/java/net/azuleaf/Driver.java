@@ -59,6 +59,8 @@ public class Driver {
         System.out.println("1. Clothes");
         System.out.println("2. Pants");
         System.out.println("3. Shirts");
+        System.out.println("4. Jeans");
+        System.out.println("5. T-shirt");
         System.out.println("0. Back");
         System.out.print("Choose a clothing type: ");
 
@@ -66,8 +68,9 @@ public class Driver {
         if (type.equals("0")) {
             return;
         }
-        if (!type.equals("1") && !type.equals("2") && !type.equals("3")) {
-            System.out.println("Choose a clothing type from 0 to 3.");
+        if (!type.equals("1") && !type.equals("2") && !type.equals("3")
+                && !type.equals("4") && !type.equals("5")) {
+            System.out.println("Choose a clothing type from 0 to 5.");
             return;
         }
 
@@ -113,6 +116,20 @@ public class Driver {
         }
         if (type.equals("3")) {
             return new Shirts(name, price, size, color);
+        }
+        if (type.equals("4")) {
+            System.out.print("Jeans fit: ");
+            String fit = scanner.nextLine().strip();
+            return new Jeans(name, price, size, color, fit);
+        }
+        if (type.equals("5")) {
+            System.out.print("Has a print (yes/no): ");
+            String print = scanner.nextLine().strip();
+            if (!print.equalsIgnoreCase("yes") && !print.equalsIgnoreCase("no")) {
+                throw new IllegalArgumentException("Enter yes or no for the print.");
+            }
+            boolean hasPrint = print.equalsIgnoreCase("yes");
+            return new TShirt(name, price, size, color, hasPrint);
         }
         return new Clothes(name, price, size, color);
     }
