@@ -10,10 +10,10 @@ public class Clothes {
     private String color;
 
     public Clothes(String name, int price, String size, String color) {
-        this.name = name;
-        this.price = price;
-        this.size = size;
-        this.color = color;
+        setName(name);
+        setPrice(price);
+        setSize(size);
+        setColor(color);
     }
 
     public String getName() {
@@ -21,6 +21,9 @@ public class Clothes {
     }
 
     public void setName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Name cannot be blank.");
+        }
         this.name = name;
     }
 
@@ -29,6 +32,9 @@ public class Clothes {
     }
 
     public void setPrice(int price) {
+        if (price < 0) {
+            throw new IllegalArgumentException("Price cannot be negative.");
+        }
         this.price = price;
     }
 
@@ -37,6 +43,9 @@ public class Clothes {
     }
 
     public void setSize(String size) {
+        if (size == null || size.isBlank()) {
+            throw new IllegalArgumentException("Size cannot be blank.");
+        }
         this.size = size;
     }
 
@@ -45,6 +54,9 @@ public class Clothes {
     }
 
     public void setColor(String color) {
+        if (color == null || color.isBlank()) {
+            throw new IllegalArgumentException("Color cannot be blank.");
+        }
         this.color = color;
     }
 
