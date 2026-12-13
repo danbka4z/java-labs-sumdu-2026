@@ -40,7 +40,10 @@ public class Driver {
                 System.out.print("Size: ");
                 String size = scanner.nextLine();
 
-                items[i] = new Clothes(name, price, size);
+                System.out.print("Color: ");
+                String color = scanner.nextLine();
+
+                items[i] = new Clothes(name, price, size, color);
             }
 
             System.out.println("Clothes:");

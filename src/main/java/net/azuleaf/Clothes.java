@@ -7,11 +7,13 @@ public class Clothes {
     private String name;
     private int price;
     private String size;
+    private String color;
 
-    public Clothes(String name, int price, String size) {
+    public Clothes(String name, int price, String size, String color) {
         this.name = name;
         this.price = price;
         this.size = size;
+        this.color = color;
     }
 
     public String getName() {
@@ -38,9 +40,17 @@ public class Clothes {
         this.size = size;
     }
 
+    public String getColor() {
+        return color;
+    }
+
+    public void setColor(String color) {
+        this.color = color;
+    }
+
     @Override
     public String toString() {
-        return "Name: " + name + ", price: " + price + " UAH, size: " + size;
+        return "Name: " + name + ", price: " + price + " UAH, size: " + size + ", color: " + color;
     }
 
     @Override
@@ -55,11 +65,12 @@ public class Clothes {
         Clothes other = (Clothes) obj;
         return price == other.price
                 && Objects.equals(name, other.name)
-                && Objects.equals(size, other.size);
+                && Objects.equals(size, other.size)
+                && Objects.equals(color, other.color);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, price, size);
+        return Objects.hash(name, price, size, color);
     }
 }
