@@ -1,5 +1,7 @@
 package net.azuleaf;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Locale;
 import java.util.NoSuchElementException;
@@ -11,12 +13,19 @@ import java.util.Scanner;
 public class Driver {
 
     /**
-     * Зчитує команди й виконує їх, доки користувач не вибере вихід.
+     * Завантажує одяг, запускає меню й зберігає список після виходу.
      *
      * @param args аргументи командного рядка
      */
     public static void main(String[] args) {
-        ArrayList<Clothes> items = new ArrayList<>();
+        ClothesFile file = new ClothesFile(Path.of("input.txt"));
+        ArrayList<Clothes> items;
+        try {
+            items = file.load();
+        } catch (IOException e) {
+            System.err.println("Could not read input.txt: " + e.getMessage());
+            return;
+        }
 
         System.out.println("Clothes wardrobe");
 
@@ -28,7 +37,7 @@ public class Driver {
                 System.out.print("Choose an option: ");
 
                 if (!scanner.hasNextLine()) {
-                    return;
+                    break;
                 }
                 String option = scanner.nextLine().strip();
 
@@ -43,7 +52,7 @@ public class Driver {
                         }
                     }
                 } else if (option.equals("3")) {
-                    return;
+                    break;
                 } else {
                     System.out.println("Choose an option from 1 to 3.");
                 }
@@ -52,6 +61,12 @@ public class Driver {
             }
         } catch (NoSuchElementException e) {
             System.out.println("Input closed.");
+        }
+
+        try {
+            file.save(items);
+        } catch (IOException e) {
+            System.err.println("Could not save input.txt: " + e.getMessage());
         }
     }
 
