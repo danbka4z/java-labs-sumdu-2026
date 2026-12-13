@@ -1,5 +1,6 @@
 package net.azuleaf;
 
+import java.util.ArrayList;
 import java.util.Locale;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
@@ -15,7 +16,7 @@ public class Driver {
      * @param args аргументи командного рядка
      */
     public static void main(String[] args) {
-        Wardrobe wardrobe = new Wardrobe();
+        ArrayList<Clothes> items = new ArrayList<>();
 
         System.out.println("Clothes wardrobe");
 
@@ -34,7 +35,7 @@ public class Driver {
                 if (option.equals("1")) {
                     try {
                         Clothes item = readClothes(scanner);
-                        wardrobe.add(item);
+                        items.add(item);
                         System.out.println("Clothes added.");
                     } catch (NumberFormatException e) {
                         System.out.println("Enter a whole number for the price.");
@@ -42,11 +43,11 @@ public class Driver {
                         System.out.println(e.getMessage());
                     }
                 } else if (option.equals("2")) {
-                    if (wardrobe.size() == 0) {
+                    if (items.isEmpty()) {
                         System.out.println("No clothes added yet.");
                     } else {
-                        for (int i = 0; i < wardrobe.size(); i++) {
-                            System.out.println(wardrobe.get(i).toString());
+                        for (Clothes item : items) {
+                            System.out.println(item.toString());
                         }
                     }
                 } else if (option.equals("3")) {
