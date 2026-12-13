@@ -47,6 +47,7 @@ public class Driver {
                             System.out.println(item.toString());
                         }
                     }
+                    System.out.println("Total clothes created: " + Clothes.getCount());
                 } else if (option.equals("3")) {
                     return;
                 } else {

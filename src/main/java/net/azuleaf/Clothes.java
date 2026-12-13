@@ -7,6 +7,8 @@ import java.util.Objects;
  */
 public class Clothes {
 
+    private static int count;
+
     private String name;
     private int price;
     private String size;
@@ -26,6 +28,7 @@ public class Clothes {
         setPrice(price);
         setSize(size);
         setColor(color);
+        count++;
     }
 
     /**
@@ -42,6 +45,16 @@ public class Clothes {
         setPrice(other.price);
         setSize(other.size);
         setColor(other.color);
+        count++;
+    }
+
+    /**
+     * Повертає кількість успішно створених предметів одягу.
+     *
+     * @return кількість створених обʼєктів
+     */
+    public static int getCount() {
+        return count;
     }
 
     /**
