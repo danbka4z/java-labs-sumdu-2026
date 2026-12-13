@@ -1,5 +1,7 @@
 package net.azuleaf;
 
+import java.util.Objects;
+
 public class Clothes {
 
     private String name;
@@ -34,5 +36,30 @@ public class Clothes {
 
     public void setSize(String size) {
         this.size = size;
+    }
+
+    @Override
+    public String toString() {
+        return "Name: " + name + ", price: " + price + " UAH, size: " + size;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Clothes other = (Clothes) obj;
+        return price == other.price
+                && Objects.equals(name, other.name)
+                && Objects.equals(size, other.size);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, price, size);
     }
 }
